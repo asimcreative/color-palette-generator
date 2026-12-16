@@ -754,7 +754,10 @@ fieldset {
 @media print {
   .site-header,
   .toast,
-  .copy-btn {
+  .swatch-actions,
+  .share,
+  .export-actions,
+  .help {
     display: none !important;
   }
 
@@ -1123,6 +1126,13 @@ kbd {
   transform: translateY(-2px);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .scale-step:hover,
+  .pick:hover {
+    transform: none;
+  }
+}
+
 .scale-step:focus-visible {
   outline-offset: 2px;
 }
@@ -1160,7 +1170,7 @@ kbd {
 
 @media (max-width: 900px) {
   .scale {
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
   }
 
   .scale-hex {
@@ -1274,7 +1284,7 @@ kbd {
 
 .badges {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
   gap: 8px;
   margin: 14px 0 0;
   padding: 0;
