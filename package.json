@@ -1,0 +1,33 @@
+{
+  "name": "color-palette-generator",
+  "version": "1.0.0",
+  "description": "Create harmonious color palettes, 50-950 shade scales and WCAG contrast checks, then export CSS variables, Tailwind, SCSS or JSON. Runs entirely in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "color palette",
+    "color scheme",
+    "wcag contrast",
+    "tailwind colors",
+    "css variables",
+    "design tokens",
+    "accessibility"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/color-palette-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/color-palette-generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/color-palette-generator/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
