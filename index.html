@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Palette Generator: harmonious palettes, shade scales and WCAG contrast checker</title>
+  <meta name="description" content="Free color palette generator. Build complementary, analogous, triadic and monochrome palettes, lock colors, get 50-950 shade scales, check WCAG AA/AAA contrast and export CSS variables, Tailwind, SCSS or JSON. Runs entirely in your browser.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/color-palette-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Color Palette Generator">
+  <meta property="og:title" content="Color Palette Generator: harmonious palettes, shade scales and WCAG contrast">
+  <meta property="og:description" content="Build harmonious palettes, lock the colors you like, get 50-950 scales, check WCAG contrast and export CSS, Tailwind, SCSS or JSON. Free, offline, nothing leaves your browser.">
+  <meta property="og:url" content="https://asimcreative.github.io/color-palette-generator/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Color Palette Generator">
+  <meta name="twitter:description" content="Harmonious palettes, 50-950 shade scales, WCAG contrast checks and CSS / Tailwind / SCSS / JSON export. Runs in your browser.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('cpg-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="14.5" r="5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.5 6.5l-11 11M6.5 6.5l11 11"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3.5h4.5V8M4 20 20.5 3.5M20.5 16v4.5H16M14.5 14.5l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11.5M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3.5 7.5 7 11M3.5 7.5h13M17 13l3.5 3.5L17 20M20.5 16.5h-13"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 9.4a15 15 0 0 1 4.3-2.8M22 9.4A15 15 0 0 0 11 5.6M12 20h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14.5h8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#palette-section">Skip to the palette</a>
+
+  <noscript>
+    <div class="noscript-banner">This tool needs JavaScript. Everything runs locally in your browser; nothing is sent anywhere.</div>
+  </noscript>
+
+  <div class="file-banner" id="file-banner" hidden>
+    This page uses JavaScript modules, which browsers do not load from <code>file://</code>.
+    Run <code>npx serve .</code> in this folder and open the address it prints.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Color Palette Generator, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-name">Color Palette Generator <span>by Asim Saleem</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/asimcreative/color-palette-generator" aria-label="Source code on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Color Palette Generator</p>
+      <h1 id="hero-title">Palettes that <span class="accent">work together</span></h1>
+      <p class="lede">
+        Start from your brand color or a random one, pick a color harmony, lock what you like and keep
+        shuffling the rest. Get a 50 to 950 scale for every color, check WCAG contrast and export the result.
+      </p>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Runs entirely in your browser</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Shareable link</li>
+      </ul>
+    </section>
+
+    <section class="wrap palette-section" id="palette-section" aria-labelledby="palette-title" tabindex="-1">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="palette-title">Palette</h2>
+            <p class="panel-sub" id="harmony-description"></p>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost btn-sm" type="button" id="undo" aria-keyshortcuts="Z" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>Undo
+            </button>
+            <button class="btn btn-ghost btn-sm" type="button" id="redo" aria-keyshortcuts="Shift+Z" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg>Redo
+            </button>
+            <button class="btn btn-primary" type="button" id="regenerate" aria-keyshortcuts="Space">
+              <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle <kbd>Space</kbd>
+            </button>
+          </div>
+        </div>
+
+        <form class="controls" id="controls" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="base-hex">Base color</label>
+            <div class="color-field">
+              <input class="color-swatch-input" type="color" id="base-picker" value="#00dca0" aria-label="Pick the base color">
+              <input class="input mono" type="text" id="base-hex" value="#00dca0" maxlength="7" spellcheck="false" inputmode="text" aria-describedby="base-hint">
+            </div>
+            <p class="hint" id="base-hint">Hex, like <code>#00dca0</code> or <code>0af</code>.</p>
+          </div>
+          <div class="field">
+            <label for="harmony">Harmony</label>
+            <select class="select" id="harmony"></select>
+          </div>
+          <div class="field">
+            <label for="count">Colors</label>
+            <select class="select" id="count">
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+        </form>
+
+        <ul class="swatches" id="swatches" aria-label="Palette colors"></ul>
+
+        <div class="share">
+          <button class="btn btn-ghost" type="button" id="copy-share"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Copy share link</button>
+          <p class="hint">The link holds the palette, locks and contrast pair in its <code>#</code> part, which browsers never send to a server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="scale-title">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="scale-title">Shades and tints</h2>
+            <p class="panel-sub" id="scale-sub">Eleven steps from 50 to 950 for the selected color. Click a step to copy it.</p>
+          </div>
+        </div>
+        <ol class="scale" id="scale" aria-label="Shade scale"></ol>
+      </div>
+    </section>
+
+    <section class="wrap contrast-section" aria-labelledby="contrast-title">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="contrast-title">Contrast checker</h2>
+            <p class="panel-sub">WCAG 2.2 contrast for any text and background pair. Ratios are shown truncated, never rounded up, so a pass is a real pass.</p>
+          </div>
+        </div>
+
+        <div class="contrast-grid">
+          <div class="contrast-inputs">
+            <div class="field">
+              <label for="fg-hex">Text color</label>
+              <div class="color-field">
+                <input class="color-swatch-input" type="color" id="fg-picker" value="#030807" aria-label="Pick the text color">
+                <input class="input mono" type="text" id="fg-hex" value="#030807" maxlength="7" spellcheck="false">
+              </div>
+              <div class="quick-picks" id="fg-picks" role="group" aria-label="Use a palette color as text color"></div>
+            </div>
+            <button class="btn btn-ghost btn-sm swap-btn" type="button" id="swap-colors">
+              <svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>Swap
+            </button>
+            <div class="field">
+              <label for="bg-hex">Background color</label>
+              <div class="color-field">
+                <input class="color-swatch-input" type="color" id="bg-picker" value="#00dca0" aria-label="Pick the background color">
+                <input class="input mono" type="text" id="bg-hex" value="#00dca0" maxlength="7" spellcheck="false">
+              </div>
+              <div class="quick-picks" id="bg-picks" role="group" aria-label="Use a palette color as background"></div>
+            </div>
+          </div>
+
+          <div class="contrast-result">
+            <div class="contrast-preview" id="contrast-preview">
+              <p class="preview-large">Large text sample</p>
+              <p class="preview-body">Body text at regular size. The quick brown fox jumps over the lazy dog.</p>
+              <span class="preview-ui">Button</span>
+            </div>
+            <div class="ratio-row">
+              <p class="ratio" id="ratio-value" aria-describedby="ratio-label">21.00:1</p>
+              <p class="ratio-label" id="ratio-label">contrast ratio</p>
+            </div>
+            <ul class="badges" id="badges" aria-label="WCAG results"></ul>
+            <p class="sr-only" id="contrast-live" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+
+        <details class="matrix-wrap">
+          <summary>Every pair in the palette</summary>
+          <p class="hint">Rows are text colors, columns are backgrounds. Select a cell to load it in the checker.</p>
+          <div class="matrix-scroll" tabindex="0" role="region" aria-label="Contrast table, scrolls sideways">
+            <table class="matrix" id="matrix"></table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="export-title">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="export-title">Export</h2>
+            <p class="panel-sub">Copy or download the palette as code. Names follow the swatch order: primary, secondary, tertiary, accent, then color-5 and up.</p>
+          </div>
+        </div>
+
+        <div class="export-bar">
+          <div class="segmented" id="formats" role="radiogroup" aria-label="Export format"></div>
+          <label class="check">
+            <input type="checkbox" id="include-shades">
+            <span>Include 50-950 shades</span>
+          </label>
+        </div>
+
+        <pre class="code" id="export-code" tabindex="0" aria-label="Export code"><code></code></pre>
+
+        <div class="row export-actions">
+          <button class="btn btn-primary" type="button" id="copy-export"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy code</button>
+          <button class="btn btn-ghost" type="button" id="download-export"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download <span id="export-filename" class="mono">palette.css</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap help" aria-labelledby="help-title">
+      <div class="help-grid">
+        <div class="panel">
+          <h2 id="help-title">How to use</h2>
+          <ol class="steps">
+            <li><strong>Pick a base color.</strong> Type a hex value or use the picker. Press <kbd>Space</kbd> for a random one instead.</li>
+            <li><strong>Choose a harmony.</strong> Complementary, analogous, triadic, split complementary, square or monochrome, with 3 to 8 colors.</li>
+            <li><strong>Lock what you like.</strong> Locked colors stay when you shuffle. Editing a color locks it for you.</li>
+            <li><strong>Check contrast.</strong> Pick a text and background pair and look for AA (4.5:1) or AAA (7:1) for body text.</li>
+            <li><strong>Export.</strong> Copy CSS variables, a Tailwind config, SCSS or JSON, with or without the 50-950 shades, or share the link.</li>
+          </ol>
+          <p class="hint">The base color is always the first swatch. Shuffling with the base locked keeps it and varies the others.</p>
+        </div>
+
+        <div class="panel" aria-labelledby="keys-title">
+          <h2 id="keys-title"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg> Keyboard shortcuts</h2>
+          <dl class="keys">
+            <div><dt><kbd>Space</kbd></dt><dd>Shuffle unlocked colors</dd></div>
+            <div><dt><kbd>1</kbd> to <kbd>8</kbd></dt><dd>Select a swatch</dd></div>
+            <div><dt><kbd>L</kbd></dt><dd>Lock or unlock the selected swatch</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Copy the selected color</dd></div>
+            <div><dt><kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd>Undo</dd></div>
+            <div><dt><kbd>Shift</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></dt><dd>Redo</dd></div>
+            <div><dt><kbd>H</kbd></dt><dd>Next harmony</dd></div>
+            <div><dt><kbd>S</kbd></dt><dd>Copy the share link</dd></div>
+          </dl>
+          <p class="hint">Shortcuts pause while you type in a field or a button has focus, so <kbd>Space</kbd> still presses buttons.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>Everything runs in your browser. Nothing is uploaded or stored on a server, and there is no tracking. Only your theme choice is saved, on this device.</span>
+      </p>
+      <p>
+        Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>
+        &middot; <a href="https://github.com/asimcreative/color-palette-generator">Source on GitHub</a>
+        &middot; MIT License
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-banner').hidden = false;
+    }
+  </script>
+</body>
+</html>
