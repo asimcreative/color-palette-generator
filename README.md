@@ -1,10 +1,12 @@
-# Color Palette Generator
+# Color Palette Generator: free online palette maker with Tailwind shades and WCAG contrast checker
 
-Build harmonious color palettes, get a 50-950 shade scale for every color, check WCAG contrast and export the result as CSS variables, a Tailwind config, SCSS or JSON. A single static page that runs entirely in your browser.
+Color Palette Generator is a free, open-source web tool for designers and developers that builds harmonious color palettes, gives every color a 50-950 shade scale, checks WCAG contrast and exports the result as CSS variables, a Tailwind config, SCSS or JSON. It is a single static page that runs entirely in your browser, built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 **Live demo:** https://asimcreative.github.io/color-palette-generator/
 
 [![CI](https://github.com/asimcreative/color-palette-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/color-palette-generator/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-00a67d) ![No build step](https://img.shields.io/badge/build-none-00a67d) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-00a67d)
+
+![Color Palette Generator showing a five color analogous palette with lock, copy and edit buttons on each swatch](docs/screenshot.png)
 
 ## Features
 
@@ -64,6 +66,7 @@ npm test
 index.html            page markup, SEO tags and help text
 css/style.css         all styles, dark and light themes
 assets/favicon.svg
+docs/screenshot.png   screenshot used in this README
 js/main.js            app state and event wiring
 js/lib/               pure modules, no DOM, covered by tests
   color.js            hex, RGB, HSL, OKLab and OKLCH conversions
@@ -78,6 +81,28 @@ js/lib/               pure modules, no DOM, covered by tests
 js/ui/                DOM views: swatches, scale, contrast, export, theme
 tests/                node:test unit tests for every module in js/lib
 ```
+
+## FAQ
+
+### Is this color palette generator free?
+
+Yes. It is free and open source under the MIT license, with no sign-up, no ads and no tracking. You can use the live page or run your own copy from this repository.
+
+### How do I make a Tailwind color palette with it?
+
+Pick a base color and a harmony, lock the colors you like, then open **Export**, choose **Tailwind config** or **Tailwind v4 @theme** and tick **Include 50-950 shades**. Every color gets an 11-step scale built in OKLCH, ready to paste into your project.
+
+### Which color harmonies are supported?
+
+Complementary, analogous, triadic, split complementary, square (tetradic) and monochrome, with 3 to 8 colors. The base color is always the first swatch.
+
+### How accurate is the WCAG contrast checker?
+
+It uses the WCAG 2.2 relative luminance formula and compares the unrounded ratio with the AA, AAA and UI component thresholds. The display truncates to two decimals instead of rounding up, so `#777777` on white shows `4.47:1` and fails AA.
+
+### Is my palette private, and does it work offline?
+
+Yes. There is no server and no external request. The share link keeps the palette in the `#` part of the URL, which browsers never send to a server, and once the page has loaded it keeps working without a connection.
 
 ## Contributing
 

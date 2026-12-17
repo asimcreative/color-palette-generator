@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Color Palette Generator: harmonious palettes, shade scales and WCAG contrast checker</title>
-  <meta name="description" content="Free color palette generator. Build complementary, analogous, triadic and monochrome palettes, lock colors, get 50-950 shade scales, check WCAG AA/AAA contrast and export CSS variables, Tailwind, SCSS or JSON. Runs entirely in your browser.">
+  <title>Color Palette Generator: Tailwind Shades and WCAG Contrast</title>
+  <meta name="description" content="Free color palette generator: build harmonious palettes, get Tailwind-style 50-950 shades, check WCAG contrast and export CSS, Tailwind, SCSS or JSON.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -12,13 +12,96 @@
   <link rel="canonical" href="https://asimcreative.github.io/color-palette-generator/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Color Palette Generator">
-  <meta property="og:title" content="Color Palette Generator: harmonious palettes, shade scales and WCAG contrast">
-  <meta property="og:description" content="Build harmonious palettes, lock the colors you like, get 50-950 scales, check WCAG contrast and export CSS, Tailwind, SCSS or JSON. Free, offline, nothing leaves your browser.">
+  <meta property="og:title" content="Color Palette Generator: Tailwind Shades and WCAG Contrast">
+  <meta property="og:description" content="Free color palette generator: build harmonious palettes, get Tailwind-style 50-950 shades, check WCAG contrast and export CSS, Tailwind, SCSS or JSON.">
   <meta property="og:url" content="https://asimcreative.github.io/color-palette-generator/">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Color Palette Generator">
-  <meta name="twitter:description" content="Harmonious palettes, 50-950 shade scales, WCAG contrast checks and CSS / Tailwind / SCSS / JSON export. Runs in your browser.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/asimcreative/color-palette-generator/main/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Color Palette Generator with a five color palette, shade scale and contrast checker">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Palette Generator: Tailwind Shades and WCAG Contrast">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/asimcreative/color-palette-generator/main/docs/screenshot.png">
+  <meta name="twitter:description" content="Free color palette generator: build harmonious palettes, get Tailwind-style 50-950 shades, check WCAG contrast and export CSS, Tailwind, SCSS or JSON.">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Color Palette Generator",
+    "url": "https://asimcreative.github.io/color-palette-generator/",
+    "description": "Free color palette generator: build harmonious palettes, get Tailwind-style 50-950 shades, check WCAG contrast and export CSS, Tailwind, SCSS or JSON.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "image": "https://raw.githubusercontent.com/asimcreative/color-palette-generator/main/docs/screenshot.png",
+    "codeRepository": "https://github.com/asimcreative/color-palette-generator",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": [
+        "https://github.com/asimcreative",
+        "https://www.linkedin.com/in/asimcreative"
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this color palette generator free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free and open source under the MIT license, with no sign-up, no ads and no tracking. The whole tool is one static page that runs in your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I make a Tailwind color palette?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pick a base color and a harmony, lock the colors you like, then open the Export panel, choose Tailwind config or Tailwind v4 @theme and tick Include 50-950 shades. Every color gets an 11-step scale built in OKLCH, ready to paste."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which color harmonies can I use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Complementary, analogous, triadic, split complementary, square (tetradic) and monochrome, with 3 to 8 colors. The base color is always the first swatch."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the WCAG contrast checker work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It uses the WCAG 2.2 relative luminance formula and shows pass or fail for AA (4.5:1 body text, 3:1 large text), AAA (7:1 and 4.5:1) and UI components (3:1). Ratios are truncated, never rounded up, so #777777 on white shows 4.47:1 and fails AA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my palette private, and does it work offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. There is no server and no external request. The share link keeps the palette in the # part of the URL, which browsers never send to a server, and once the page has loaded it keeps working without a connection."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -88,11 +171,12 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Color Palette Generator</p>
-      <h1 id="hero-title">Palettes that <span class="accent">work together</span></h1>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free, open source, no sign-up</p>
+      <h1 id="hero-title">Color Palette <span class="accent">Generator</span></h1>
       <p class="lede">
-        Start from your brand color or a random one, pick a color harmony, lock what you like and keep
-        shuffling the rest. Get a 50 to 950 scale for every color, check WCAG contrast and export the result.
+        A free color palette generator for designers and developers. Start from your brand color or a random one,
+        pick a harmony and lock what you like, then get a Tailwind-style 50 to 950 shade scale, check WCAG contrast
+        and export CSS variables, Tailwind, SCSS or JSON.
       </p>
       <ul class="chips" aria-label="Highlights">
         <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Runs entirely in your browser</li>
@@ -279,6 +363,34 @@
           </dl>
           <p class="hint">Shortcuts pause while you type in a field. When a button has focus, <kbd>Space</kbd> presses that button as usual.</p>
         </div>
+      </div>
+    </section>
+    <section class="wrap help" aria-labelledby="faq-title">
+      <div class="panel">
+        <h2 id="faq-title">About this tool and FAQ</h2>
+        <p class="faq-about">Color Palette Generator is a free, open-source web tool by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. It builds color schemes from six harmony rules, gives every color an OKLCH shade scale, checks text and background pairs against WCAG 2.2, and exports the result as code. Everything happens in your browser.</p>
+        <dl class="faq-list">
+            <div>
+              <dt>Is this color palette generator free?</dt>
+              <dd>Yes. It is free and open source under the MIT license, with no sign-up, no ads and no tracking. The whole tool is one static page that runs in your browser.</dd>
+            </div>
+            <div>
+              <dt>How do I make a Tailwind color palette?</dt>
+              <dd>Pick a base color and a harmony, lock the colors you like, then open the Export panel, choose Tailwind config or Tailwind v4 @theme and tick Include 50-950 shades. Every color gets an 11-step scale built in OKLCH, ready to paste.</dd>
+            </div>
+            <div>
+              <dt>Which color harmonies can I use?</dt>
+              <dd>Complementary, analogous, triadic, split complementary, square (tetradic) and monochrome, with 3 to 8 colors. The base color is always the first swatch.</dd>
+            </div>
+            <div>
+              <dt>How does the WCAG contrast checker work?</dt>
+              <dd>It uses the WCAG 2.2 relative luminance formula and shows pass or fail for AA (4.5:1 body text, 3:1 large text), AAA (7:1 and 4.5:1) and UI components (3:1). Ratios are truncated, never rounded up, so #777777 on white shows 4.47:1 and fails AA.</dd>
+            </div>
+            <div>
+              <dt>Is my palette private, and does it work offline?</dt>
+              <dd>Yes. There is no server and no external request. The share link keeps the palette in the # part of the URL, which browsers never send to a server, and once the page has loaded it keeps working without a connection.</dd>
+            </div>
+        </dl>
       </div>
     </section>
   </main>
