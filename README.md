@@ -4,7 +4,7 @@ Build harmonious color palettes, get a 50-950 shade scale for every color, check
 
 **Live demo:** https://asimcreative.github.io/color-palette-generator/
 
-![License: MIT](https://img.shields.io/badge/license-MIT-00a67d) ![No build step](https://img.shields.io/badge/build-none-00a67d) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-00a67d)
+[![CI](https://github.com/asimcreative/color-palette-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/color-palette-generator/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-00a67d) ![No build step](https://img.shields.io/badge/build-none-00a67d) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-00a67d)
 
 ## Features
 
