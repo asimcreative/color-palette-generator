@@ -224,9 +224,8 @@ p {
 
 .wrap {
   width: 100%;
-  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 32px);
+  padding-inline: clamp(16px, 3vw, 48px);
 }
 
 /* ---------- Header ---------- */
@@ -769,10 +768,6 @@ fieldset {
 
 /* ---------- Panels ---------- */
 
-.wrap {
-  max-width: 1180px;
-}
-
 main > section.wrap + section.wrap {
   margin-top: 20px;
 }
@@ -1284,7 +1279,7 @@ kbd {
 
 .badges {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
   gap: 8px;
   margin: 14px 0 0;
   padding: 0;
@@ -1445,6 +1440,33 @@ kbd {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 20px;
+}
+
+.faq-about {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px 28px;
+  margin: 0;
+}
+
+.faq-list > div {
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.faq-list dt {
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+
+.faq-list dd {
+  margin: 0;
+  color: var(--text-muted);
 }
 
 @media (max-width: 860px) {
