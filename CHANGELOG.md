@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A neutral base color (white, black or a gray, such as `#ffffff` or `#808080`) gave palettes full of identical swatches with every rule except monochrome, because rotating the hue of a gray changes nothing. Neutral bases now spread over lightness like monochrome, so every swatch is distinct.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
