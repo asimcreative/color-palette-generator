@@ -10,7 +10,7 @@ Color Palette Generator is a free, open-source web tool for designers and develo
 
 ## Features
 
-- **Harmonies:** complementary, analogous, triadic, split complementary, square (tetradic) and monochrome, with 3 to 8 colors. The base color is always the first swatch.
+- **Harmonies:** complementary, analogous, triadic, split complementary, square (tetradic) and monochrome, with 3 to 8 colors. The base color is always the first swatch. A neutral base (white, black or a gray) has no hue to rotate, so every harmony spreads it over lightness like monochrome instead of repeating the same swatch.
 - **Start anywhere:** type a hex value, use the color picker or press <kbd>Space</kbd> for a random base.
 - **Lock colors:** locked swatches stay put when you shuffle. Editing a swatch locks it. Shuffling with the base locked keeps it and varies the others.
 - **Shades and tints:** an 11-step scale from 50 to 950 for the selected color, built in OKLCH so the hue holds steady and lightness steps look even. The step closest to the original is marked.
@@ -94,7 +94,7 @@ Pick a base color and a harmony, lock the colors you like, then open **Export**,
 
 ### Which color harmonies are supported?
 
-Complementary, analogous, triadic, split complementary, square (tetradic) and monochrome, with 3 to 8 colors. The base color is always the first swatch.
+Complementary, analogous, triadic, split complementary, square (tetradic) and monochrome, with 3 to 8 colors. The base color is always the first swatch. A neutral base (white, black or a gray) has no hue to rotate, so every harmony spreads it over lightness like monochrome instead of repeating the same swatch.
 
 ### How accurate is the WCAG contrast checker?
 

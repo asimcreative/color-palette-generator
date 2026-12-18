@@ -6,6 +6,7 @@ import {
   HARMONY_KEYS,
   harmony,
   hueOffsets,
+  isNeutral,
   MAX_COLORS,
   MIN_COLORS,
   monochromeLightness,
@@ -118,4 +119,20 @@ test('every rule has a label and description', () => {
     assert.ok(HARMONIES[key].label.length > 0);
     assert.ok(HARMONIES[key].description.length > 0);
   }
+});
+
+test('neutral bases (white, black, grays) still give distinct swatches with every rule', () => {
+  for (const base of ['#ffffff', '#000000', '#808080', '#111111', '#7f8081']) {
+    assert.equal(isNeutral(base), true, base);
+    for (const type of HARMONY_KEYS) {
+      for (let count = MIN_COLORS; count <= MAX_COLORS; count++) {
+        const colors = harmony(base, type, count);
+        assert.equal(colors[0], base, `${base} ${type} ${count}: base first`);
+        assert.equal(new Set(colors).size, colors.length, `${base} ${type} ${count}: ${colors.join(' ')}`);
+      }
+    }
+  }
+  // A muted but clearly colored base keeps its hue rule.
+  assert.equal(isNeutral('#8a7f75'), false);
+  assert.notEqual(harmony('#8a7f75', 'triadic', 3)[1], harmony('#8a7f75', 'monochrome', 3)[1]);
 });

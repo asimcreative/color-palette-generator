@@ -6,7 +6,7 @@
  * their hues in lighter and darker tiers.
  */
 
-import { clamp, hexToHsl, hslToHex, normalizeHex, wrapHue } from './color.js';
+import { clamp, hexToHsl, hslToHex, normalizeHex, parseHex, wrapHue } from './color.js';
 
 /**
  * @typedef {object} HarmonyRule
@@ -53,6 +53,25 @@ export const HARMONY_KEYS = Object.freeze(Object.keys(HARMONIES));
 
 export const MIN_COLORS = 3;
 export const MAX_COLORS = 8;
+
+/**
+ * Largest RGB channel spread (0-255) that still counts as a neutral color.
+ * Rotating the hue of white, black or a gray changes nothing visible, so
+ * hue-based rules would repeat the same swatch.
+ */
+const NEUTRAL_CHROMA = 12;
+
+/**
+ * True for white, black, grays and colors so close to gray that a hue
+ * rotation gives (almost) the same color.
+ *
+ * @param {string} hex
+ */
+export function isNeutral(hex) {
+  const rgb = parseHex(hex);
+  if (!rgb) return false;
+  return Math.max(rgb.r, rgb.g, rgb.b) - Math.min(rgb.r, rgb.g, rgb.b) <= NEUTRAL_CHROMA;
+}
 
 /** Lightness range kept for derived colors, so nothing becomes pure black or white. */
 const L_MIN = 12;
@@ -135,7 +154,9 @@ export function harmony(baseHex, type, count = 5) {
   const n = clamp(Math.round(count), MIN_COLORS, MAX_COLORS);
   const { h, s, l } = hexToHsl(base);
 
-  if (type === 'monochrome') {
+  // A neutral base has no hue to rotate: spread it over lightness instead,
+  // so every rule still gives distinct swatches.
+  if (type === 'monochrome' || isNeutral(base)) {
     return monochromeLightness(l, n).map((light, i) => (i === 0 ? base : hslToHex({ h, s, l: light })));
   }
 
