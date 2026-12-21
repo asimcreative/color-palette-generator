@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { hexToHsl } from '../js/lib/color.js';
-import { harmony } from '../js/lib/harmony.js';
+import { harmony, isNeutral } from '../js/lib/harmony.js';
 import {
   colorName,
   createPalette,
@@ -92,6 +92,16 @@ test('jitterColor keeps the hue roughly', () => {
   for (let i = 0; i < 50; i++) {
     const h = hexToHsl(jitterColor('#2563eb', rng)).h;
     assert.ok(Math.abs(h - hexToHsl('#2563eb').h) < 4, `h ${h}`);
+  }
+});
+
+test('shuffling with a locked neutral base keeps every swatch neutral', () => {
+  for (const base of ['#808080', '#ffffff', '#000000']) {
+    const state = toggleLock(createPalette(base, 'triadic', 5), 0);
+    const next = regenerate(state, seeded(3));
+    assert.equal(next.colors[0], base);
+    assert.notDeepEqual(next.colors, state.colors);
+    for (const hex of next.colors) assert.ok(isNeutral(hex), `${base} gave ${hex}`);
   }
 });
 

@@ -9,7 +9,7 @@
  */
 
 import { clamp, hexToHsl, hslToHex, normalizeHex } from './color.js';
-import { HARMONIES, harmony, MAX_COLORS, MIN_COLORS } from './harmony.js';
+import { HARMONIES, harmony, isNeutral, MAX_COLORS, MIN_COLORS } from './harmony.js';
 
 /**
  * @typedef {object} PaletteState
@@ -50,7 +50,8 @@ export function randomBaseColor(rng = Math.random) {
 
 /**
  * Nudges saturation and lightness a little, keeping the hue. Used to vary
- * the other swatches when the base color is locked.
+ * the other swatches when the base color is locked. A neutral color keeps its
+ * saturation: it has no hue of its own, so adding some would tint it red.
  *
  * @param {string} hex
  * @param {Rng} [rng]
@@ -59,7 +60,7 @@ export function jitterColor(hex, rng = Math.random) {
   const { h, s, l } = hexToHsl(hex);
   return hslToHex({
     h,
-    s: clamp(s + (rng() * 2 - 1) * 18, 20, 100),
+    s: isNeutral(hex) ? s : clamp(s + (rng() * 2 - 1) * 18, 20, 100),
     l: clamp(l + (rng() * 2 - 1) * 14, 14, 90),
   });
 }

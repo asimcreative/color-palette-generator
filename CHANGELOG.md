@@ -7,7 +7,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - A neutral base color (white, black or a gray, such as `#ffffff` or `#808080`) gave palettes full of identical swatches with every rule except monochrome, because rotating the hue of a gray changes nothing. Neutral bases now spread over lightness like monochrome, so every swatch is distinct.
-- A share link whose harmony was the name of a built-in object property (such as `#h=constructor`) was accepted as valid and then stopped the page from drawing the palette. It now falls back to the default harmony like any other unknown name.
+- A share link whose harmony was the name of a built-in object property (such as `#h=constructor`) was accepted as valid, which left the harmony menu blank and made shuffling fail. It now falls back to the default harmony like any other unknown name.
+- Shuffling with a locked gray, white or black base tinted the other swatches brown and red. They now stay neutral and only their lightness varies.
 
 ## 1.0.0 - 2026-12-16
 
