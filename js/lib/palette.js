@@ -162,7 +162,7 @@ export function toggleLock(state, index) {
  * @returns {PaletteState}
  */
 export function setHarmony(state, type) {
-  if (!HARMONIES[type]) return state;
+  if (!Object.hasOwn(HARMONIES, type)) return state;
   return refill(state, state.colors[0], state.colors.length, type);
 }
 
@@ -191,7 +191,8 @@ export function sanitizeState(input) {
   if (!input || typeof input !== 'object' || !Array.isArray(input.colors)) return null;
   const colors = input.colors.map((/** @type {any} */ c) => normalizeHex(String(c)));
   if (colors.length < MIN_COLORS || colors.length > MAX_COLORS || colors.some((c) => c === null)) return null;
-  const type = HARMONIES[input.harmony] ? input.harmony : DEFAULT_HARMONY;
+  // Own keys only: a hash like #h=constructor must not match Object.prototype.
+  const type = Object.hasOwn(HARMONIES, input.harmony) ? input.harmony : DEFAULT_HARMONY;
   const locked = colors.map((_, i) => Boolean(Array.isArray(input.locked) && input.locked[i]));
   return { harmony: type, colors: /** @type {string[]} */ (colors), locked };
 }

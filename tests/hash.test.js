@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { decodeHash, encodeHash } from '../js/lib/hash.js';
-import { createPalette, toggleLock } from '../js/lib/palette.js';
+import { createPalette, regenerate, toggleLock } from '../js/lib/palette.js';
 
 test('encodeHash writes a compact, readable hash', () => {
   const palette = { harmony: 'triadic', colors: ['#00dca0', '#dc003c', '#3c00dc'], locked: [true, false, true] };
@@ -42,6 +42,14 @@ test('decodeHash returns null for missing or invalid palettes', () => {
   }
   assert.equal(decodeHash('#c=' + 'a'.repeat(3000)), null);
   assert.equal(decodeHash(/** @type {any} */ (undefined)), null);
+});
+
+test('a harmony named after an Object.prototype key falls back to the default', () => {
+  for (const name of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    const shared = decodeHash(`#h=${name}&c=112233-223344-334455`);
+    assert.equal(shared?.palette.harmony, 'analogous', name);
+    assert.equal(regenerate(shared.palette).colors.length, 3);
+  }
 });
 
 test('unknown harmony falls back to the default and stray lock digits are ignored', () => {
