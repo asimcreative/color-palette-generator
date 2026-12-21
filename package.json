@@ -1,6 +1,6 @@
 {
   "name": "color-palette-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create harmonious color palettes, 50-950 shade scales and WCAG contrast checks, then export CSS variables, Tailwind, SCSS or JSON. Runs entirely in the browser.",
   "type": "module",
   "private": true,
