@@ -36,6 +36,24 @@ export function pushHistory(history, next, limit = HISTORY_LIMIT) {
 }
 
 /**
+ * Records a change that may be one of many, such as dragging a color picker.
+ * The whole edit is one undo step: the first real change adds it and the
+ * following ones replace the present.
+ *
+ * @template T
+ * @param {History<T>} history
+ * @param {T} next
+ * @param {boolean} open true when this edit already has its undo step
+ * @param {boolean} more true when further changes of the same edit may follow
+ * @returns {{ history: History<T>, open: boolean }}
+ */
+export function editHistory(history, next, open, more) {
+  const result = open && more ? { ...history, present: next } : pushHistory(history, next);
+  // A change to the same value adds no step, so the edit is not open yet.
+  return { history: result, open: more && (open || result !== history) };
+}
+
+/**
  * @template T
  * @param {History<T>} history
  * @returns {History<T>}

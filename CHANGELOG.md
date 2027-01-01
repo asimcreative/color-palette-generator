@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Undo could lose a palette: when an edit of a color started with the value it already had (for example retyping `#ff0000` as `#f00` and typing on), the next change replaced that palette without adding an undo step.
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixed
