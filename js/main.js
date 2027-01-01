@@ -2,7 +2,7 @@ import { normalizeHex } from './lib/color.js';
 import { bestTextColor } from './lib/contrast.js';
 import { HARMONIES, HARMONY_KEYS } from './lib/harmony.js';
 import { decodeHash, encodeHash } from './lib/hash.js';
-import { canRedo, canUndo, createHistory, pushHistory, redo, undo } from './lib/history.js';
+import { canRedo, canUndo, createHistory, editHistory, redo, undo } from './lib/history.js';
 import {
   colorName,
   createPalette,
@@ -139,12 +139,7 @@ function render() {
  */
 function commit(next, options = {}) {
   if (next === palette()) return;
-  if (options.transient && editing) {
-    timeline = { ...timeline, present: next };
-  } else {
-    timeline = pushHistory(timeline, next);
-  }
-  editing = Boolean(options.transient);
+  ({ history: timeline, open: editing } = editHistory(timeline, next, editing, Boolean(options.transient)));
   render();
   if (options.message) announce(options.message);
 }
